@@ -1,11 +1,12 @@
 import os
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
+import sys
 import pygame
 
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 
 
@@ -36,6 +37,11 @@ def main():
         dt = clock.tick(60) / 1000
         screen.fill("black")
         updatable.update(dt)
+        for asteroid_obj in asteroids:
+            if asteroid_obj.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit(1)
         for drawable_obj in drawable:
             drawable_obj.draw(screen)
         pygame.display.flip()
